@@ -257,30 +257,28 @@ function addChildForm(): void { ?>
         </div>
 
         <!-- Redigeringsläge -->
-        <form x-show="editing" x-cloak action="/api/update_requirement.php" method="POST" class="space-y-2">
-          <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf()) ?>">
-          <input type="hidden" name="requirement_id" value="<?= $req['id'] ?>">
-          <input type="hidden" name="child_id" value="<?= $refId ?>">
-          <input type="hidden" name="redirect" value="/family.php">
-          <div class="flex gap-2">
+        <div x-show="editing" x-cloak class="space-y-2">
+          <form action="/api/update_requirement.php" method="POST" class="flex gap-2">
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf()) ?>">
+            <input type="hidden" name="requirement_id" value="<?= $req['id'] ?>">
+            <input type="hidden" name="child_id" value="<?= $refId ?>">
+            <input type="hidden" name="redirect" value="/family.php">
             <input type="text" name="name" value="<?= htmlspecialchars($req['name']) ?>" required
                    class="flex-1 px-3 py-2 border border-indigo-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
             <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold transition-colors">Spara</button>
             <button type="button" @click="editing=false" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-sm font-semibold transition-colors">Avbryt</button>
-          </div>
-          <div class="flex gap-2">
-            <form action="/api/set_requirement_frequency.php" method="POST" class="inline">
-              <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf()) ?>">
-              <input type="hidden" name="requirement_id" value="<?= $req['id'] ?>">
-              <input type="hidden" name="child_id" value="<?= $refId ?>">
-              <input type="hidden" name="redirect" value="/family.php">
-              <input type="hidden" name="frequency" value="<?= $req['frequency'] === 'weekly' ? 'daily' : 'weekly' ?>">
-              <button type="submit" class="text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors <?= $req['frequency'] === 'weekly' ? 'bg-purple-100 text-purple-700 hover:bg-purple-200' : 'bg-gray-100 text-gray-500 hover:bg-gray-200' ?>">
-                <?= $req['frequency'] === 'weekly' ? '📅 Veckovis' : '📆 Daglig' ?> – byt
-              </button>
-            </form>
-          </div>
-        </form>
+          </form>
+          <form action="/api/set_requirement_frequency.php" method="POST" class="flex gap-2">
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf()) ?>">
+            <input type="hidden" name="requirement_id" value="<?= $req['id'] ?>">
+            <input type="hidden" name="child_id" value="<?= $refId ?>">
+            <input type="hidden" name="redirect" value="/family.php">
+            <input type="hidden" name="frequency" value="<?= $req['frequency'] === 'weekly' ? 'daily' : 'weekly' ?>">
+            <button type="submit" class="text-xs px-2.5 py-1.5 rounded-lg font-medium transition-colors <?= $req['frequency'] === 'weekly' ? 'bg-purple-100 text-purple-700 hover:bg-purple-200' : 'bg-gray-100 text-gray-500 hover:bg-gray-200' ?>">
+              <?= $req['frequency'] === 'weekly' ? '📅 Veckovis' : '📆 Daglig' ?> – byt
+            </button>
+          </form>
+        </div>
 
       </div>
       <?php endforeach; ?>
