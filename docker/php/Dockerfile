@@ -21,6 +21,6 @@ RUN mkdir -p /var/log/nginx /var/run && \
 EXPOSE 80
 
 HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
-    CMD wget -qO- http://localhost/index.php || exit 1
+    CMD wget -qO- http://127.0.0.1/index.php || exit 1
 
 ENTRYPOINT ["/entrypoint.sh"]
