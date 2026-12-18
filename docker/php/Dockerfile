@@ -2,7 +2,7 @@ FROM php:8.2-fpm-alpine AS base
 
 RUN apk add --no-cache \
         nginx \
-        postgresql16-client \
+        postgresql-client \
         libpq-dev \
     && docker-php-ext-install pdo pdo_pgsql \
     && apk del libpq-dev

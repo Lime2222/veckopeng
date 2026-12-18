@@ -1,4 +1,4 @@
-version: "3.9"
+name: veckopeng
 
 services:
   app:
@@ -7,12 +7,15 @@ services:
       dockerfile: docker/php/Dockerfile
     ports:
       - "8080:80"
+      # Bakåtkompatibel port: Cloudflare-tunneln (och gamla Caddy-rutter) pekade på k3s NodePort 30090.
+      # Ta bort när tunnelns origin i Cloudflare-dashboarden pekats om till :8080.
+      - "30090:80"
     environment:
       DB_HOST: postgres
       DB_PORT: "5432"
       DB_NAME: veckopeng
       DB_USER: veckopeng
-      DB_PASS: veckopeng_secret
+      DB_PASS: ${DB_PASS:?DB_PASS saknas i .env}
     depends_on:
       postgres:
         condition: service_healthy
@@ -28,9 +31,9 @@ services:
     environment:
       POSTGRES_DB: veckopeng
       POSTGRES_USER: veckopeng
-      POSTGRES_PASSWORD: veckopeng_secret
+      POSTGRES_PASSWORD: ${DB_PASS:?DB_PASS saknas i .env}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U veckopeng"]
       interval: 10s
@@ -44,4 +47,4 @@ services:
           memory: 512M
 
 volumes:
-  postgres_data:
+  pgdata:
