@@ -7,9 +7,6 @@ services:
       dockerfile: docker/php/Dockerfile
     ports:
       - "8080:80"
-      # Bakåtkompatibel port: Cloudflare-tunneln (och gamla Caddy-rutter) pekade på k3s NodePort 30090.
-      # Ta bort när tunnelns origin i Cloudflare-dashboarden pekats om till :8080.
-      - "30090:80"
     environment:
       DB_HOST: postgres
       DB_PORT: "5432"
