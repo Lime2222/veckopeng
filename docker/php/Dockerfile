@@ -1,6 +1,6 @@
 FROM php:8.2-fpm-alpine AS base
 
-RUN apk add --no-cache \
+RUN apk upgrade --no-cache && apk add --no-cache \
         nginx \
         postgresql-client \
         libpq-dev \
